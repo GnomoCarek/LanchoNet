@@ -193,6 +193,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
               child:
                   const Text('Ir para Pedidos', style: TextStyle(fontSize: 16)),
             ),
+            SizedBox(height: kBottomNavigationBarHeight), // Adiciona espaço para compensar a BottomNavigationBar
           ],
         ),
       ),
