@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "641050293226",
+    "project_id": "app-para-lanchonet",
+    "storage_bucket": "app-para-lanchonet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:641050293226:android:d6371f3868b4da4a9f7893",
+        "android_client_info": {
+          "package_name": "com.example.app_lanchonet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "641050293226-nnj32rp0rkeqsga2ur6sbs2spla5fpea.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYveZ2tywXUI0S77DXuK-n5t_iSMg2Yw8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "641050293226-nnj32rp0rkeqsga2ur6sbs2spla5fpea.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
