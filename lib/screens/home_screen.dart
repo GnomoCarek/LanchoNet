@@ -6,6 +6,42 @@ import 'package:app_lanchonet/data/mock_data.dart';
 import 'package:app_lanchonet/models/product_model.dart';
 import 'package:intl/intl.dart';
 
+class _SearchBar extends StatefulWidget {
+  final Function(String) onSearch;
+
+  const _SearchBar({required this.onSearch});
+
+  @override
+  State<_SearchBar> createState() => _SearchBarState();
+}
+
+class _SearchBarState extends State<_SearchBar> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: TextField(
+        controller: _controller,
+        decoration: InputDecoration(
+          hintText: 'Buscar por lanches ou bebidas...',
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: () => widget.onSearch(_controller.text),
+          ),
+        ), // Corrected closing parenthesis
+      ),
+    );
+  }
+}
+
 class HomeScreen extends StatelessWidget {
   final Function(String) onSearch;
 
@@ -19,7 +55,6 @@ class HomeScreen extends StatelessWidget {
       appBar: const CustomAppBar(title: 'Pará - LanchoNet', isHome: true),
       body: SafeArea(
         child: ListView(
-          // levar em conta teclado + altura da BottomNavigationBar (56.0)
           padding: EdgeInsets.only(
               bottom: bottomInset + kBottomNavigationBarHeight + 16),
           children: [
@@ -39,7 +74,7 @@ class HomeScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Text(
-        'Olá! O que vamos pedir hoje?',
+        'Olá!\n\nO que vamos pedir hoje?',
         style: Theme.of(context)
             .textTheme
             .headlineSmall
@@ -49,22 +84,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildSearchBar(Function(String) onSearch) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: TextField(
-        onChanged: onSearch,
-        decoration: InputDecoration(
-          hintText: 'Buscar por lanches ou bebidas...',
-          prefixIcon: const Icon(Icons.search),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12.0),
-            borderSide: BorderSide.none,
-          ),
-          filled: true,
-          fillColor: Colors.grey[200],
-        ),
-      ),
-    );
+    return _SearchBar(onSearch: onSearch);
   }
 
   Widget _buildSectionTitle(BuildContext context, String title) {
@@ -82,9 +102,10 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildPromosCarousel() {
     final promoProducts = [
-      mockCategories[0].products[1],
-      mockCategories[2].products[1]
-    ]; // X-Bacon e Suco
+      mockCategories[3].products[0], // Pizza Calabresa
+      mockCategories[0].products[2], // X-Bacon
+      mockCategories[2].products[1] // Suco
+    ];
 
     return SizedBox(
       height: 180,
@@ -176,6 +197,28 @@ class _PromoCard extends StatelessWidget {
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 20,
+                ),
+              ),
+            ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                decoration: const BoxDecoration(
+                  color: Colors.redAccent,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(12),
+                  ),
+                ),
+                child: const Text(
+                  '10% OFF',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
                 ),
               ),
             ),

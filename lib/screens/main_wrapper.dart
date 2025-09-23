@@ -43,6 +43,21 @@ class _MainWrapperState extends State<MainWrapper> {
     });
   }
 
+  Widget _buildActiveIcon(Widget icon, BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Container(
+          height: 2,
+          width: 20,
+          color: Theme.of(context).primaryColor,
+        ),
+        const SizedBox(height: 2),
+        icon,
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<bool>(
@@ -81,7 +96,8 @@ class _MainWrapperState extends State<MainWrapper> {
                       color: Colors.redAccent,
                       shape: BoxShape.circle,
                     ),
-                    constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
+                    constraints:
+                        const BoxConstraints(minWidth: 18, minHeight: 18),
                     child: Center(
                       child: Text(
                         count > 99 ? '99+' : count.toString(),
@@ -98,31 +114,41 @@ class _MainWrapperState extends State<MainWrapper> {
         }
 
         final List<BottomNavigationBarItem> navBarItems = [
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.home),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.home),
             label: 'Início',
+            activeIcon: _buildActiveIcon(const Icon(Icons.home), context),
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.restaurant_menu),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.restaurant_menu),
             label: 'Cardápio',
+            activeIcon:
+                _buildActiveIcon(const Icon(Icons.restaurant_menu), context),
           ),
           BottomNavigationBarItem(
             icon: cartIconWithBadge(cart.itemCount),
             label: 'Carrinho',
+            activeIcon:
+                _buildActiveIcon(cartIconWithBadge(cart.itemCount), context),
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.receipt_long),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.receipt_long),
             label: 'Pedidos',
+            activeIcon:
+                _buildActiveIcon(const Icon(Icons.receipt_long), context),
           ),
           if (isAdmin)
-            const BottomNavigationBarItem(
-              icon: Icon(Icons.admin_panel_settings),
+            BottomNavigationBarItem(
+              icon: const Icon(Icons.admin_panel_settings),
               label: 'Admin',
+              activeIcon: _buildActiveIcon(
+                  const Icon(Icons.admin_panel_settings), context),
             ),
         ];
 
         // Garante que o índice selecionado não esteja fora dos limites
-        final int effectiveIndex = _selectedIndex < screens.length ? _selectedIndex : 0;
+        final int effectiveIndex =
+            _selectedIndex < screens.length ? _selectedIndex : 0;
 
         return Scaffold(
           body: IndexedStack(
@@ -134,6 +160,8 @@ class _MainWrapperState extends State<MainWrapper> {
             currentIndex: effectiveIndex,
             onTap: _onItemTapped,
             items: navBarItems,
+            selectedItemColor: Theme.of(context).primaryColor,
+            unselectedItemColor: Colors.grey,
           ),
         );
       },

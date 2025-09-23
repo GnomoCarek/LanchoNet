@@ -3,8 +3,35 @@ import 'package:app_lanchonet/models/product_model.dart';
 
 final List<Category> mockCategories = [
   Category(
+    name: 'Pizzas',
+    products: [
+      Product(
+        id: 'p8',
+        name: 'Pizza Calabresa',
+        description: 'Molho de tomate, mussarela, calabresa e cebola.',
+        price: 45.00,
+        imageUrl: 'https://receitatodahora.com.br/wp-content/uploads/2023/10/pizza-caseira-20-10-1200x900.jpg',
+      ),
+      Product(
+        id: 'p9',
+        name: 'Pizza Margherita',
+        description: 'Molho de tomate, mussarela, manjericão e azeite.',
+        price: 40.00,
+        imageUrl: 'https://static.wixstatic.com/media/bd705b_0d267ffe0ff8401ca6aa0a4f296f98c9~mv2.jpg/v1/fill/w_1000,h_673,al_c,q_85,usm_0.66_1.00_0.01/bd705b_0d267ffe0ff8401ca6aa0a4f296f98c9~mv2.jpg',
+      ),
+      Product(
+        id: 'p10',
+        name: 'Pizza Frango com Catupiry',
+        description: 'Molho de tomate, mussarela, frango desfiado e catupiry.',
+        price: 50.00,
+        imageUrl: 'https://www.sabornamesa.com.br/media/k2/items/cache/ada34cd2101afafaba465aad112ee3c1_XL.jpg',
+      ),
+    ],
+  ),
+  Category(
     name: 'Hambúrgueres',
     products: [
+
       Product(
         id: 'p1',
         name: 'X-Burger Clássico',
