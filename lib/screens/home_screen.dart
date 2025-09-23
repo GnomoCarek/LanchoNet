@@ -6,10 +6,26 @@ import 'package:app_lanchonet/data/mock_data.dart';
 import 'package:app_lanchonet/models/product_model.dart';
 import 'package:intl/intl.dart';
 
-class HomeScreen extends StatelessWidget {
+// Converted to StatefulWidget to manage the search text internally.
+class HomeScreen extends StatefulWidget {
   final Function(String) onSearch;
 
   const HomeScreen({super.key, required this.onSearch});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // Controller to manage the TextField's text.
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    // Dispose the controller when the widget is removed from the tree.
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +40,7 @@ class HomeScreen extends StatelessWidget {
               bottom: bottomInset + kBottomNavigationBarHeight + 16),
           children: [
             _buildHeader(context),
-            _buildSearchBar(onSearch),
+            _buildSearchBar(), // No longer needs onSearch passed directly
             _buildSectionTitle(context, 'Promoções do Dia'),
             _buildPromosCarousel(),
             _buildSectionTitle(context, 'Experimente também'),
@@ -39,7 +55,7 @@ class HomeScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Text(
-        'Olá! O que vamos pedir hoje?',
+        'Olá!\nO que vamos pedir hoje?',
         style: Theme.of(context)
             .textTheme
             .headlineSmall
@@ -48,14 +64,24 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSearchBar(Function(String) onSearch) {
+  // Modified search bar
+  Widget _buildSearchBar() {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: TextField(
-        onChanged: onSearch,
+        controller: _searchController,
         decoration: InputDecoration(
           hintText: 'Buscar por lanches ou bebidas...',
-          prefixIcon: const Icon(Icons.search),
+          // Changed to a clickable suffixIcon
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: () {
+              // Hide keyboard for better UX
+              FocusScope.of(context).unfocus();
+              // Trigger search only on press
+              widget.onSearch(_searchController.text);
+            },
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12.0),
             borderSide: BorderSide.none,
@@ -63,6 +89,10 @@ class HomeScreen extends StatelessWidget {
           filled: true,
           fillColor: Colors.grey[200],
         ),
+        // Also trigger search on keyboard submit action
+        onSubmitted: (value) {
+          widget.onSearch(value);
+        },
       ),
     );
   }
@@ -82,9 +112,10 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildPromosCarousel() {
     final promoProducts = [
-      mockCategories[0].products[1],
-      mockCategories[2].products[1]
-    ]; // X-Bacon e Suco
+      mockCategories[0].products[1], // X-Bacon Especial
+      mockCategories[2].products[1], // Suco Natural
+      mockCategories[1].products[0], // Batata Frita
+    ];
 
     return SizedBox(
       height: 180,
@@ -176,6 +207,26 @@ class _PromoCard extends StatelessWidget {
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 20,
+                ),
+              ),
+            ),
+            Positioned(
+              top: 8,
+              right: 8,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.redAccent,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Text(
+                  'PROMO 10%',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                  ),
                 ),
               ),
             ),
