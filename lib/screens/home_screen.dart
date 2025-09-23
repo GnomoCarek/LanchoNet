@@ -6,26 +6,46 @@ import 'package:app_lanchonet/data/mock_data.dart';
 import 'package:app_lanchonet/models/product_model.dart';
 import 'package:intl/intl.dart';
 
-// Converted to StatefulWidget to manage the search text internally.
-class HomeScreen extends StatefulWidget {
+class _SearchBar extends StatefulWidget {
   final Function(String) onSearch;
 
-  const HomeScreen({super.key, required this.onSearch});
+  const _SearchBar({required this.onSearch});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<_SearchBar> createState() => _SearchBarState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  // Controller to manage the TextField's text.
-  final _searchController = TextEditingController();
+class _SearchBarState extends State<_SearchBar> {
+  final _controller = TextEditingController();
 
   @override
   void dispose() {
-    // Dispose the controller when the widget is removed from the tree.
-    _searchController.dispose();
+    _controller.dispose();
     super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: TextField(
+        controller: _controller,
+        decoration: InputDecoration(
+          hintText: 'Buscar por lanches ou bebidas...',
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: () => widget.onSearch(_controller.text),
+          ),
+        ), // Corrected closing parenthesis
+      ),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  final Function(String) onSearch;
+
+  const HomeScreen({super.key, required this.onSearch});
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +55,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: const CustomAppBar(title: 'Pará - LanchoNet', isHome: true),
       body: SafeArea(
         child: ListView(
-          // levar em conta teclado + altura da BottomNavigationBar (56.0)
           padding: EdgeInsets.only(
               bottom: bottomInset + kBottomNavigationBarHeight + 16),
           children: [
             _buildHeader(context),
-            _buildSearchBar(), // No longer needs onSearch passed directly
+            _buildSearchBar(onSearch),
             _buildSectionTitle(context, 'Promoções do Dia'),
             _buildPromosCarousel(),
             _buildSectionTitle(context, 'Experimente também'),
@@ -55,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Text(
-        'Olá!\nO que vamos pedir hoje?',
+        'Olá!\n\nO que vamos pedir hoje?',
         style: Theme.of(context)
             .textTheme
             .headlineSmall
@@ -64,37 +83,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Modified search bar
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: TextField(
-        controller: _searchController,
-        decoration: InputDecoration(
-          hintText: 'Buscar por lanches ou bebidas...',
-          // Changed to a clickable suffixIcon
-          suffixIcon: IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {
-              // Hide keyboard for better UX
-              FocusScope.of(context).unfocus();
-              // Trigger search only on press
-              widget.onSearch(_searchController.text);
-            },
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12.0),
-            borderSide: BorderSide.none,
-          ),
-          filled: true,
-          fillColor: Colors.grey[200],
-        ),
-        // Also trigger search on keyboard submit action
-        onSubmitted: (value) {
-          widget.onSearch(value);
-        },
-      ),
-    );
+  Widget _buildSearchBar(Function(String) onSearch) {
+    return _SearchBar(onSearch: onSearch);
   }
 
   Widget _buildSectionTitle(BuildContext context, String title) {
@@ -112,9 +102,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildPromosCarousel() {
     final promoProducts = [
-      mockCategories[0].products[1], // X-Bacon Especial
-      mockCategories[2].products[1], // Suco Natural
-      mockCategories[1].products[0], // Batata Frita
+      mockCategories[3].products[0], // Pizza Calabresa
+      mockCategories[0].products[2], // X-Bacon
+      mockCategories[2].products[1] // Suco
     ];
 
     return SizedBox(
@@ -211,21 +201,23 @@ class _PromoCard extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: 8,
-              right: 8,
+              top: 0,
+              right: 0,
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
+                    const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                decoration: const BoxDecoration(
                   color: Colors.redAccent,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(12),
+                  ),
                 ),
                 child: const Text(
-                  'PROMO 10%',
+                  '10% OFF',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ),
