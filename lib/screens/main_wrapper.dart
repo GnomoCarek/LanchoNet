@@ -25,7 +25,7 @@ class _MainWrapperState extends State<MainWrapper> {
   void initState() {
     super.initState();
     _selectedIndex = widget.initialIndex;
-    _isAdminFuture = AuthService().isAdmin();
+    _isAdminFuture = Provider.of<AuthService>(context, listen: false).isAdmin();
   }
 
   void _onItemTapped(int index) {
